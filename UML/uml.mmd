@@ -1,0 +1,266 @@
+classDiagram
+direction BT
+class Actions~T~ {
+<<Interface>>
+  + act(T, Vehicle, Station) void
+}
+class AlreadyFullStationException {
+  + AlreadyFullStationException(String) 
+  + AlreadyFullStationException() 
+}
+class AvailableState {
+  + AvailableState(Vehicle) 
+  + breakV() void
+  + rent(Station) void
+  + repear() void
+  + steal(Station) void
+  + back(Station) void
+}
+class Basket {
+  + Basket(Vehicle) 
+  - double PRICE
+  + decorate() String
+   double PRICE
+   List~String~ currentDecorations
+}
+class Bike {
+  + Bike(int) 
+  + toString() String
+  + decorate() String
+   List~String~ currentDecorations
+   double price
+}
+class ControlCenter {
+  # ControlCenter(List~Vehicle~, List~Station~) 
+  - List~Vehicle~ ListTransport
+  - ControlCenter instance
+  - List~Station~ ListStation
+  + addTransportToStation(Vehicle, Station) void
+  + addStationsToList(Station) void
+  + redistribute() void
+  + countainsTransport(Vehicle) boolean
+  + addTransportToList(Vehicle) void
+  + removeTransportFromList(Vehicle) void
+  + receiveInfo(String) void
+   List~Vehicle~ listOfBrokenTransport
+   ControlCenter instance
+   List~Station~ ListStation
+   List~Vehicle~ ListTransport
+}
+class Customer {
+  + Customer(int, String, Double) 
+  - double credit
+  + pay(double) void
+  + addCredit(double) void
+  + action(Vehicle, Station) void
+   double credit
+}
+class CustomerAction {
+  + CustomerAction() 
+  + act(Customer, Vehicle, Station) void
+}
+class Electric {
+  + Electric(Vehicle) 
+  - double PRICE
+  + decorate() String
+   double PRICE
+   List~String~ currentDecorations
+}
+class HSState {
+  + HSState(Vehicle) 
+  + repear() void
+  + rent(Station) void
+  + steal(Station) void
+  + back(Station) void
+  + breakV() void
+}
+class IncompatibleStateVehiculeException {
+  + IncompatibleStateVehiculeException() 
+  + IncompatibleStateVehiculeException(String) 
+}
+class LuggageRack {
+  + LuggageRack(Vehicle) 
+  - double PRICE
+  + decorate() String
+   double PRICE
+   List~String~ currentDecorations
+}
+class Maintener {
+  + Maintener(int, String) 
+  + toString() String
+  + action(Vehicle, Station) void
+}
+class MaintenerAction {
+  + MaintenerAction() 
+  + act(Maintener, Vehicle, Station) void
+}
+class MaintenerSimulation {
+  + MaintenerSimulation(ControlCenter, Maintener) 
+  + act() void
+}
+class ObserverStation {
+  # ObserverStation() 
+  + notify(String) void
+}
+class RandomNameGenerator {
+  # RandomNameGenerator() 
+  + generateName() String
+}
+class RedistributeClassic {
+  + RedistributeClassic() 
+  + redistribute(List~Station~, List~Vehicle~, List~Vehicle~) List~Vehicle~
+}
+class RedistributeStrategy {
+  # RedistributeStrategy() 
+  + redistribute(List~Station~, List~Vehicle~, List~Vehicle~) List~Vehicle~
+}
+class RentState {
+  + RentState(Vehicle) 
+  + back(Station) void
+  + rent(Station) void
+  + repear() void
+  + steal(Station) void
+  + breakV() void
+}
+class Simulation {
+  + Simulation(int, int, int, int, int) 
+  + removeVehicle(Vehicle) void
+  + runSimulation() void
+  + main(String[]) void
+}
+class SimulationElement {
+  + SimulationElement(ControlCenter) 
+  + act() void
+}
+class State {
+  # State(Vehicle) 
+  # Boolean stealable
+  + isBroken() Boolean
+  + steal(Station) void
+  + breakV() void
+  + back(Station) void
+  + isAvailable() Boolean
+  + isStealable() Boolean
+  + rent(Station) void
+  + repear() void
+   Boolean stealable
+}
+class Station {
+  + Station(int, int) 
+  - int capacity
+  - List~Vehicle~ transports
+  - int id
+  + removeTransport(Vehicle) void
+  + isEmpty() Boolean
+  + addBrokenTransport(Vehicle) void
+  + isFull() Boolean
+  + sendMessageRemove(Vehicle) void
+  + removeBrokenTransport(Vehicle) void
+  + countainsTransport(Vehicle) boolean
+  + addTransport(Vehicle) void
+  + clearLst() void
+  + toString() String
+  + canAddTransport() boolean
+  + sendMessageAdd(Vehicle) void
+  + notifyControlCenter(String) void
+   int capacity
+   List~Vehicle~ transports
+   List~Vehicle~ brokenVehicles
+   int id
+   int availableCapacity
+   int nbOfTransport
+}
+class StationSimulation {
+  + StationSimulation(ControlCenter, Station) 
+  - Station station
+  + act() void
+  + toString() String
+   Station station
+}
+class Thief {
+  + Thief(int, String) 
+  + toString() String
+  + action(Vehicle, Station) void
+}
+class ThiefAction {
+  + ThiefAction() 
+  + act(Thief, Vehicle, Station) void
+}
+class ThiefSimulation {
+  + ThiefSimulation(ControlCenter, Thief, Simulation) 
+  + act() void
+}
+class TransportNotInStationException {
+  + TransportNotInStationException(String) 
+  + TransportNotInStationException() 
+}
+class User {
+  + User(int, String) 
+  # Vehicle vehicle
+  # int id
+  # String name
+  + action(Vehicle, Station) void
+  + toString() String
+   String name
+   int id
+   Vehicle vehicle
+}
+class Vehicle {
+  + Vehicle(int) 
+  - State state
+  - int id
+  + toString() String
+  + fullHP() void
+  + isRentable() Boolean
+  + isStealable() Boolean
+  + decorate() String
+  + decreaseHP() void
+  + isBroken() Boolean
+   Boolean stealable
+   int pv
+   int id
+   List~String~ currentDecorations
+   double price
+   State state
+}
+class VehicleDecorator {
+  + VehicleDecorator(Vehicle) 
+  + decorate() String
+   double price
+   List~String~ decorations
+}
+class VehicleNotAvailableException {
+  + VehicleNotAvailableException() 
+  + VehicleNotAvailableException(String) 
+}
+class VehicleNotStealableException {
+  + VehicleNotStealableException() 
+  + VehicleNotStealableException(String) 
+}
+class VehicleSimulation {
+  + VehicleSimulation(ControlCenter, Vehicle) 
+  - Vehicle vehicle
+  + act() void
+   Vehicle vehicle
+}
+
+Actions~T~  ..>  User 
+AvailableState  -->  State 
+Basket  -->  VehicleDecorator 
+Bike  -->  Vehicle 
+Customer  -->  User 
+CustomerAction  ..>  Actions~T~ 
+Electric  -->  VehicleDecorator 
+HSState  -->  State 
+LuggageRack  -->  VehicleDecorator 
+Maintener  -->  User 
+MaintenerAction  ..>  Actions~T~ 
+MaintenerSimulation  -->  SimulationElement 
+RedistributeClassic  -->  RedistributeStrategy 
+RentState  -->  State 
+StationSimulation  -->  SimulationElement 
+Thief  -->  User 
+ThiefAction  ..>  Actions~T~ 
+ThiefSimulation  -->  SimulationElement 
+VehicleDecorator  -->  Vehicle 
+VehicleSimulation  -->  SimulationElement 
